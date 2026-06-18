@@ -1,0 +1,530 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Oswald:wght@400;600;700&display=swap');
+
+/* Remove margens/padding padrão do navegador e garante que
+   padding e border não aumentem o tamanho dos elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* LAYOUT GERAL
+   O body age como um grid de 2 colunas:
+     - Coluna 1: 220px  → nav lateral
+     - Coluna 2: 1fr    → ocupa o espaço restante (main + aside)
+   E 4 linhas:
+     - Linha 1: auto    → header (altura automática)
+     - Linha 2: 1fr     → main (cresce para preencher)
+     - Linha 3: auto    → aside
+     - Linha 4: auto    → footer
+*/
+body {
+    font-family: 'Oswald', Georgia, serif;
+    background-color: #F5E6C8;
+    color: #3D1C0A;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    min-height: 100vh;
+}
+
+/* === HEADER ===
+   grid-column: 1 / -1 → ocupa da coluna 1 até a última (-1),
+   ou seja, estica pelo header inteiro (nav + conteúdo) */
+header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    background-color: #8B1A1A;
+    color: #F5E6C8;
+    text-align: center;
+    padding: 30px 20px 0;
+    border: 4px solid #D4A017;
+    border-bottom: none;
+}
+
+header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #F5E6C8;
+    text-shadow: 3px 3px 0 #3D1C0A, -1px -1px 0 #3D1C0A;
+    letter-spacing: 3px;
+}
+
+header p {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #EDD9A3;
+    padding: 6px 20px;
+    margin: 10px auto 0;
+    display: inline-block;
+}
+
+/* ::before e ::after inserem conteúdo visual antes/depois do texto
+   sem precisar adicionar HTML extra — aqui coloca estrelas decorativas */
+header p::before,
+header p::after {
+    content: " ★ ";
+    color: #D4A017;
+}
+
+/* Borda xadrez no rodapé do header.
+   O padrão xadrez é criado com 4 gradientes sobrepostos em diagonal:
+   cada par forma um triângulo claro e um escuro, repetidos em grade */
+header::after {
+    content: "";
+    display: block;
+    height: 22px;
+    margin-top: 12px;
+    background-image:
+        linear-gradient(45deg, #F5E6C8 25%, transparent 25%),
+        linear-gradient(-45deg, #F5E6C8 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #F5E6C8 75%),
+        linear-gradient(-45deg, transparent 75%, #F5E6C8 75%);
+    background-size: 22px 22px;
+    background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+    background-color: #8B1A1A;
+    border-top: 2px solid #D4A017;
+}
+
+/* === NAV LATERAL ===
+   grid-row: 2 / 4 → ocupa as linhas 2 e 3 (main e aside),
+   fazendo o nav ficar na altura total do conteúdo */
+nav {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    background-color: #8B1A1A;
+    border-right: 4px solid #D4A017;
+    border-left: 4px solid #D4A017;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav > ul > li {
+    border-bottom: 1px dotted #D4A017;
+    position: relative;
+}
+
+nav > ul > li > a,
+nav > ul > li > span {
+    display: block;
+    padding: 14px 18px;
+    color: #F5E6C8;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+nav > ul > li > a:hover,
+nav > ul > li:hover > span {
+    background-color: #6B1010;
+    color: #EDD9A3;
+}
+
+/* DROPDOWN vertical
+   Por padrão o sub-menu fica escondido (display: none).
+   Quando o usuário passa o mouse no item pai (:hover),
+   o sub-menu filho direto (> ul) aparece (display: block) */
+nav ul ul {
+    display: none;
+    list-style: none;
+    background-color: #6B1010;
+    border-top: 1px dotted #D4A017;
+}
+
+nav > ul > li:hover > ul {
+    display: block;
+}
+
+nav ul ul li {
+    border-bottom: 1px dotted #9B3A3A;
+}
+
+nav ul ul li > a {
+    display: block;
+    padding: 10px 28px;
+    color: #EDD9A3;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+}
+
+nav ul ul li > a:hover {
+    background-color: #8B1A1A;
+    color: #F5E6C8;
+}
+
+/* === MAIN === */
+main {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 30px;
+    background-color: #F5E6C8;
+}
+
+/* === ASIDE === */
+aside {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 20px 30px;
+    background-color: #EDD9A3;
+    border-top: 3px solid #D4A017;
+    border-left: 4px solid #D4A017;
+}
+
+aside h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8B1A1A;
+    margin-bottom: 8px;
+}
+
+aside p {
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* === FOOTER === */
+footer {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    background-color: #EDD9A3;
+    text-align: center;
+    padding: 15px 20px;
+    border: 3px solid #D4A017;
+}
+
+footer p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #8B1A1A;
+    font-size: 15px;
+}
+
+footer p::before,
+footer p::after {
+    content: " ★ ";
+    color: #C0392B;
+    font-style: normal;
+}
+
+footer address {
+    font-style: normal;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #6B1010;
+    margin-top: 5px;
+}
+
+/* === SECTION === */
+/* box-shadow com duas camadas cria efeito de borda dupla:
+   - 1ª sombra (5px): mesma cor do fundo → espaço entre as bordas
+   - 2ª sombra (7px): cor escura → borda externa visível */
+section {
+    background-color: #FAF5E4;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 2px solid #8B1A1A;
+    box-shadow: 0 0 0 5px #FAF5E4, 0 0 0 7px #8B1A1A;
+}
+
+section h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8B1A1A;
+    text-align: center;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #C0392B;
+}
+
+section h2::after {
+    content: "★";
+    display: block;
+    color: #C0392B;
+    font-size: 16px;
+    margin-top: 10px;
+    letter-spacing: 0;
+}
+
+section > p {
+    font-family: Georgia, serif;
+    line-height: 1.7;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+/* === ARTICLE === */
+article {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 2px dotted #C0392B;
+}
+
+article:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+article::before {
+    content: "🍕";
+    font-size: 40px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+article h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8B1A1A;
+    margin-bottom: 6px;
+}
+
+article p {
+    font-family: Georgia, serif;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* === FIGURE === */
+figure {
+    margin-top: 20px;
+    text-align: center;
+}
+
+figure img {
+    width: 180px;
+    max-width: 100%;
+    border: 3px solid #8B1A1A;
+    box-shadow: 4px 4px 0 #D4A017;
+}
+
+figcaption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #8B1A1A;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* === FORMULÁRIO === */
+form label {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8B1A1A;
+    margin-top: 18px;
+    margin-bottom: 5px;
+}
+
+/* :has() seleciona o label que contém um checkbox dentro dele,
+   aplicando um estilo diferente só nesse caso específico */
+form label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+form input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+    accent-color: #8B1A1A;
+}
+
+/* :not([type="checkbox"]) aplica o estilo em todos os inputs
+   exceto checkbox, que tem visual próprio acima */
+form input:not([type="checkbox"]),
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #8B1A1A;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    background-color: #FAF5E4;
+    color: #3D1C0A;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #D4A017;
+}
+
+form button {
+    margin-top: 22px;
+    margin-right: 12px;
+    padding: 12px 28px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 3px solid #3D1C0A;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+form button[type="submit"] {
+    background-color: #8B1A1A;
+    color: #F5E6C8;
+    box-shadow: 4px 4px 0 #3D1C0A;
+}
+
+form button[type="submit"]:hover {
+    background-color: #C0392B;
+    box-shadow: 2px 2px 0 #3D1C0A;
+    transform: translate(2px, 2px);
+}
+
+form button[type="reset"] {
+    background-color: #EDD9A3;
+    color: #3D1C0A;
+    box-shadow: 4px 4px 0 #3D1C0A;
+}
+
+form button[type="reset"]:hover {
+    background-color: #D4A017;
+    box-shadow: 2px 2px 0 #3D1C0A;
+    transform: translate(2px, 2px);
+}
+
+/* SAÍDA DO FORMULÁRIO */
+output {
+    display: none;
+    margin-top: 25px;
+    padding: 20px 25px;
+    background-color: #FAF5E4;
+    border: 2px solid #8B1A1A;
+    box-shadow: 0 0 0 5px #FAF5E4, 0 0 0 7px #8B1A1A;
+    font-family: Georgia, serif;
+}
+
+output p {
+    padding: 8px 0;
+    border-bottom: 1px dotted #C0392B;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+output p:last-child {
+    border-bottom: none;
+}
+
+output strong {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8B1A1A;
+    font-size: 12px;
+}
+
+/* === MEDIA QUERIES ===
+   Ajustam o layout conforme o tamanho da tela.
+   Ordem: base (mobile-first seria o contrário, mas aqui o padrão é desktop)
+   → tela grande (≥992px) → smartphone (≤767px) */
+
+/* Computadores - largura mínima 992px */
+@media (min-width: 992px) {
+    body {
+        grid-template-columns: 250px 1fr;
+    }
+
+    header h1 {
+        font-size: 64px;
+    }
+
+    main {
+        padding: 40px;
+    }
+
+    section {
+        padding: 35px;
+    }
+}
+
+/* Smartphones - largura máxima 767px
+   O grid vira 1 coluna só, e cada elemento ocupa uma linha inteira.
+   A ordem visual segue: header → nav → main → aside → footer */
+@media (max-width: 767px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto auto;
+    }
+
+    header { grid-column: 1; grid-row: 1; }
+
+    nav {
+        grid-column: 1;
+        grid-row: 2;
+        border-right: 4px solid #D4A017;
+    }
+
+    main {
+        grid-column: 1;
+        grid-row: 3;
+        padding: 15px;
+    }
+
+    aside {
+        grid-column: 1;
+        grid-row: 4;
+        border-left: none;
+    }
+
+    footer {
+        grid-column: 1;
+        grid-row: 5;
+    }
+
+    header h1 {
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    section {
+        padding: 20px;
+        box-shadow: 0 0 0 3px #FAF5E4, 0 0 0 5px #8B1A1A;
+    }
+
+    article {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    article::before {
+        font-size: 32px;
+    }
+}

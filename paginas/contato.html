@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato</title>
+    <link rel="stylesheet" href="../estilos/style.css">
+    <link rel="icon" href="../imagens/favicon.ico">
+</head>
+
+<body>
+
+<header>
+    <h1>📝 Contato</h1>
+    <p>Fale com a gente</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="../index.html">🏠 Home</a></li>
+        <li>
+            <span>🍕 História ›</span>
+            <ul>
+                <li><a href="origem.html">📜 Origem</a></li>
+                <li><a href="curiosidades.html">⭐ Curiosidades</a></li>
+            </ul>
+        </li>
+        <li><a href="contato.html">✉ Contato</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section>
+        <h2>Envie sua mensagem</h2>
+
+        <form onsubmit="enviarFormulario(event)">
+
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="idade">Idade:</label>
+            <input type="number" id="idade" name="idade" min="1" max="120">
+
+            <label for="sabor">Sabor favorito:</label>
+            <select id="sabor" name="sabor">
+                <option value="Calabresa">Calabresa</option>
+                <option value="Portuguesa">Portuguesa</option>
+                <option value="Frango">Frango</option>
+                <option value="Margherita">Margherita</option>
+                <option value="Quatro Queijos">Quatro Queijos</option>
+                <option value="Pepperoni">Pepperoni</option>
+                <option value="Napolitana">Napolitana</option>
+                <option value="Mussarela">Mussarela</option>
+                <option value="Bacon">Bacon</option>
+                <option value="Atum">Atum</option>
+            </select>
+
+            <label>
+                <input type="checkbox" id="doce" name="doce">
+                Gosta de pizza doce?
+            </label>
+
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Digite sua opinião..." rows="4"></textarea>
+
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpar</button>
+
+            <p id="resposta"></p>
+            <p id="pNome"></p>
+            <p id="pEmail"></p>
+            <p id="pIdade"></p>
+            <p id="pSabor"></p>
+            <p id="pDoce"></p>
+            <p id="pMensagem"></p>
+
+        </form>
+    </section>
+</main>
+
+<aside>
+    <p>Respondemos em até 24 horas. Obrigado pelo contato! 🍕</p>
+</aside>
+
+<footer>
+    <p>&copy; 2026 - História da Pizza</p>
+    <address>Contato: email@email.com</address>
+</footer>
+
+<script src="../javascript/script.js"></script>
+
+</body>
+</html>
